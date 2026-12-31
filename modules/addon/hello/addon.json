@@ -1,0 +1,10 @@
+{
+  "id": "hello",
+  "name": "Hello Skyrim",
+  "version": "1.0",
+  "author": "Blenderborn",
+  "category": "Example",
+  "description": "Shows everything an add-on can add: a panel, a window, a tab, a menu and a command. Copy it to start your own.",
+  "library": "hello",
+  "api": 1
+}

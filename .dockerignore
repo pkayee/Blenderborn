@@ -1,0 +1,8 @@
+.cache/
+build/
+out/
+export/
+.git/
+docs/images/*
+!docs/images/logo.png
+!docs/images/README.md

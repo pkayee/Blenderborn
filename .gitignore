@@ -1,0 +1,8 @@
+.cache/
+build/
+out/
+export/
+CMakeUserPresets.json
+.vs/
+*.tmp
+__pycache__/

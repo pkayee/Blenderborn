@@ -1,0 +1,44 @@
+name: build
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build .
+  mod:
+    runs-on: windows-2022
+    strategy:
+      fail-fast: false
+      matrix:
+        skyrim: [universal, se, ae, vr]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+      - run: cmake --preset windows-skse -DBLENDERBORN_SKYRIM=${{ matrix.skyrim }}
+      - run: cmake --build --preset windows-skse
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Blenderborn-${{ matrix.skyrim }}
+          path: build/windows-skse/Blenderborn-*.zip
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [checks, mod]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Blenderborn-universal
+          path: release
+      # Only what is new in this version.
+      - run: awk '/^## /{n++} n==1 && !/^## /' CHANGELOG.md > notes.md
+      - run: gh release create "$GITHUB_REF_NAME" release/*.zip --draft --title "Blenderborn ${GITHUB_REF_NAME#v}" --notes-file notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}

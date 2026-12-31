@@ -1,0 +1,41 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "windows-skse",
+      "displayName": "The mod",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/windows-skse",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "BLENDERBORN_SKSE": "ON",
+        "CMAKE_C_COMPILER": "cl",
+        "CMAKE_CXX_COMPILER": "cl"
+      }
+    },
+    {
+      "name": "portable",
+      "displayName": "Everything except the part that needs Skyrim, on any system",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/portable",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "windows-skse",
+      "configurePreset": "windows-skse"
+    },
+    {
+      "name": "portable",
+      "configurePreset": "portable"
+    }
+  ]
+}

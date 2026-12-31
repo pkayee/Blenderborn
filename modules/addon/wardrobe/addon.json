@@ -1,0 +1,11 @@
+{
+  "id": "wardrobe",
+  "name": "Wardrobe",
+  "version": "1.0",
+  "author": "Blenderborn",
+  "category": "Actors",
+  "description": "Changes what the actors in your film wear, with every outfit and piece of clothing that Modex finds in your load order. Everyone gets their own clothes back when you close Blenderborn. Children keep theirs.",
+  "website": "https://github.com/patchulidev/ModExplorerMenu",
+  "library": "wardrobe",
+  "api": 1
+}
