@@ -8,4 +8,4 @@
 - [FILE_FORMAT.md](FILE_FORMAT.md): the `.bborn` project format.
 - [HKX.md](HKX.md): what is read and written in Skyrim's animation files.
 - [CODING_STANDARD.md](CODING_STANDARD.md): formatting, names, and how code is written.
-- [RELEASING.md](RELEASING.md): what to check before the first release, and the steps of every release.
+- [RELEASING.md](RELEASING.md): and the steps of every release.

@@ -1,16 +1,4 @@
-# Releasing
 
-## Before the first release
-
-None of these can be done without the game or a decision by its owner.
-
-- [ ] The rows of [TESTING.md](TESTING.md) tried in Skyrim 1.6.1170, and what fails is fixed or written down under *Limits*
-- [ ] One hour of use with a large modlist without a crash
-- [ ] A save made with Blenderborn installed loads after it is removed
-- [ ] 1.5.97 started at least once
-- [ ] The pictures in [images](images/README.md) replaced with real ones from the game
-- [ ] The name and the logo checked against Blender's trademark rules
-- [ ] A public repository, because the license of the DLL requires its source to be available
 
 ## Each release
 
