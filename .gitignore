@@ -6,3 +6,5 @@ CMakeUserPresets.json
 .vs/
 *.tmp
 __pycache__/
+
+.idea/
