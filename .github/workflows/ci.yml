@@ -8,7 +8,7 @@ jobs:
   checks:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: docker build .
   mod:
     runs-on: windows-2022
@@ -17,11 +17,16 @@ jobs:
       matrix:
         skyrim: [universal, se, ae, vr]
     steps:
-      - uses: actions/checkout@v4
-      - uses: ilammy/msvc-dev-cmd@v1
-      - run: cmake --preset windows-skse -DBLENDERBORN_SKYRIM=${{ matrix.skyrim }}
+      - uses: actions/checkout@v7
+      # The same compiler as at home, kept between runs. The last option accepts Microsoft's license for its libraries:
+      # https://go.microsoft.com/fwlink/?LinkId=2086102
+      - uses: actions/cache@v6
+        with:
+          path: .cache
+          key: deps-${{ hashFiles('cmake/AutoDeps.cmake', 'cmake/Ffmpeg.cmake') }}
+      - run: cmake --preset windows-skse -DAUTO_DEPS=ON -DBLENDERBORN_SKYRIM=${{ matrix.skyrim }} -DBLENDERBORN_ACCEPT_MICROSOFT_LICENSE=ON
       - run: cmake --build --preset windows-skse
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: Blenderborn-${{ matrix.skyrim }}
           path: build/windows-skse/Blenderborn-*.zip
@@ -32,8 +37,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           name: Blenderborn-universal
           path: release

@@ -15,6 +15,7 @@ list(TRANSFORM spdlog_files REPLACE "(.+)" "${spdlog_SOURCE_DIR}/src/\\1.cpp")
 add_library(bb_spdlog STATIC ${spdlog_files})
 target_include_directories(bb_spdlog SYSTEM PUBLIC ${spdlog_SOURCE_DIR}/include)
 target_compile_definitions(bb_spdlog PUBLIC SPDLOG_COMPILED_LIB SPDLOG_WCHAR_TO_UTF8_SUPPORT)
+target_compile_options(bb_spdlog PUBLIC /utf-8)  # cl needs it here and in everything that uses this. clang always does it
 bb_package(spdlog spdlog::spdlog)
 target_link_libraries(spdlog::spdlog INTERFACE bb_spdlog)
 
