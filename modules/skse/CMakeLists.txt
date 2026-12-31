@@ -54,5 +54,5 @@ include(${PROJECT_SOURCE_DIR}/cmake/Ffmpeg.cmake)
 blenderborn_ffmpeg(ffmpeg)
 set_property(GLOBAL PROPERTY BLENDERBORN_FFMPEG_FILES ${ffmpeg})
 include(${PROJECT_SOURCE_DIR}/cmake/ModPackage.cmake)
-blenderborn_mod_package(BlenderbornSKSE ${package} ${PROJECT_SOURCE_DIR}/LICENSE ../../docs/THIRD_PARTY.md
+blenderborn_mod_package(BlenderbornSKSE ${package} ${PROJECT_SOURCE_DIR}/LICENSE ${PROJECT_SOURCE_DIR}/docs/THIRD_PARTY.md
   ${commonlib_SOURCE_DIR}/COPYING.txt ${commonlib_SOURCE_DIR}/EXCEPTIONS.md)
